@@ -21,13 +21,12 @@ source source_me.sh && python3.13 scripts/import_publication_bundle.py \
 ```
 
 The command prints JSON with `status: imported` for a new accepted bundle or `status: idempotent`
-for the exact already-installed content. To deliberately publish a replacement for an occupied
-report date, use `--replace-existing`:
+for the exact already-installed content. A different bundle for the same report date is replaced
+atomically:
 
 ```bash
 source source_me.sh && python3.13 scripts/import_publication_bundle.py \
-  --bundle /absolute/path/to/out/vosslab/daily_blog/YYYY-MM-DD/publication \
-  --replace-existing
+  --bundle /absolute/path/to/out/vosslab/daily_blog/YYYY-MM-DD/publication
 ```
 
 The importer validates and strictly builds the complete replacement before atomically swapping the

@@ -171,7 +171,6 @@ def import_publication_snapshot(
 	snapshot: scripts.bundle_snapshot.BundleSnapshot,
 	root: str = REPO_ROOT,
 	build_function: object = strict_mkdocs_build,
-	replace_existing: bool = False,
 ) -> dict:
 	"""Receive, place, render, deploy, and report one producer snapshot."""
 	bundle, _evidence, _projection, _surface, post, sealed = validate_snapshot(snapshot)
@@ -182,11 +181,10 @@ def import_publication_bundle(
 	bundle_path: str,
 	root: str = REPO_ROOT,
 	build_function: object = strict_mkdocs_build,
-	replace_existing: bool = False,
 ) -> dict:
 	"""Receive and render a physical producer handoff directory."""
 	with scripts.bundle_snapshot.BundleSnapshot(bundle_path) as snapshot:
-		return import_publication_snapshot(snapshot, root, build_function, replace_existing)
+		return import_publication_snapshot(snapshot, root, build_function)
 
 
 def _import_received(
@@ -235,10 +233,10 @@ def main() -> None:
 	try:
 		if args.bundle_stdin:
 			snapshot = scripts.bundle_snapshot.BundleSnapshot.from_stream(sys.stdin.buffer)
-			result = import_publication_snapshot(snapshot, replace_existing=args.replace_existing)
+			result = import_publication_snapshot(snapshot)
 		else:
 			result = import_publication_bundle(
-				args.bundle_path, replace_existing=args.replace_existing,
+				args.bundle_path,
 			)
 	except (RuntimeError, UnicodeDecodeError) as error:
 		sys.stderr.buffer.write(scripts.publication_import_protocol.failure_envelope(error))

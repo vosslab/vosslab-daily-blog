@@ -24,7 +24,7 @@ published.
 
 The site is the publisher half of a two-repository workflow. `vosslab-podcast` owns collection,
 evidence, generation, model execution, bundle creation, and the 04:00 America/Chicago systemd
-timer that directly runs `./make_blog.py --yesterday`. This repository owns the independent
+timer that directly runs `./make_blog.py`. This repository owns the independent
 validation, MkDocs source, publication records, date-owned content releases, atomic `site` pointer,
 and static LAN service.
 
@@ -85,7 +85,7 @@ restart.
 ## Bring in an article
 
 Normal daily publication starts in `vosslab-podcast`: its systemd timer runs
-`./make_blog.py --yesterday` at 04:00 America/Chicago, creates a complete bundle, and invokes this
+`./make_blog.py` at 04:00 America/Chicago, creates a complete bundle, and invokes this
 repository's importer with its sealed standard-input transfer. To inspect or manually import a
 completed bundle, use the retained directory interface:
 
@@ -96,9 +96,8 @@ source source_me.sh && python3.13 scripts/import_publication_bundle.py \
 ```
 
 An accepted import reports `status: imported`; retrying the same content for that date reports
-`status: idempotent`. The scheduled producer supplies `--replace-existing` automatically when it
-re-runs an occupied report date. The direct publisher command keeps the same option explicit for a
-deliberate manual replacement. The importer holds one descriptor-pinned bundle view, validates its
+`status: idempotent`. A different bundle for the same report date is atomically replaced by the
+date-owned importer. The importer holds one descriptor-pinned bundle view, validates its
 receipts and selected post before staging, strictly builds the reader-visible page, then exchanges
 each stable date-owned directory without hiding its name, switches `site`, and writes the validated
 publication record last as the transaction commit.

@@ -4,6 +4,10 @@
 
 ### Behavior or Interface Changes
 
+- Kept the existing importer CLI unchanged while removing its unused replacement-state parameter
+  from the internal import call chain. The date-owned receiver continues to report `replaced` for
+  different sealed bytes at an occupied report date.
+
 - Removed the display repository's no-write publication-admission preflight. The producer now owns
   bundle meaning and publication correctness and verifies the rendering receipt after delivery.
 - Reduced bundle receipt to routing mechanics: confined file placement, MkDocs build, deployment,
