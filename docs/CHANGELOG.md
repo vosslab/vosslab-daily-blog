@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-09-04
+
+### Behavior or Interface Changes
+
+- Added a compact chronological control to each reader post: Previous day, Home, and Next day.
+  It uses the Material blog plugin's adjacent post links and keeps unavailable endpoint directions
+  visibly inert.
+- Added the fixed Material `overrides/` directory to the staged presentation source and its
+  deployment identity, so an atomically promoted release contains the rendered reader navigation.
+
 ## 2026-09-03
 
 ### Behavior or Interface Changes

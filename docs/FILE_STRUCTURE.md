@@ -8,6 +8,8 @@ vosslab-daily-blog/
 |   |   `-- YYYY-MM-DD/            images referenced by that post only
 |   |-- index.md
 |   `-- stylesheets/
+|-- overrides/
+|   `-- blog-post.html             Material reader-post presentation override
 |-- generated/
 |   |-- releases/                  rendered MkDocs releases
 |   `-- staging/                   disposable import/build state

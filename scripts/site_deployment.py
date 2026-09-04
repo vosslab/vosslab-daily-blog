@@ -29,6 +29,7 @@ DEPLOYMENT_RECORD_FIELDS = frozenset(
 LOWER_SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 SITE_RELEASE_PREFIX = "site-"
 SUPPORTED_PYTHON = (3, 13)
+PRESENTATION_SOURCE_DIRECTORIES = ("docs", "overrides")
 
 
 REPO_ROOT = scripts.repository_paths.repository_root(__file__)
@@ -61,26 +62,31 @@ def _reject_tree_symlinks(root: str) -> None:
 
 #============================================
 def _snapshot_source(root: str, stage_root: str) -> None:
-	"""Copy one complete physical MkDocs source snapshot into staging."""
-	docs_source = os.path.join(root, "docs")
+	"""Copy the complete physical MkDocs presentation source into staging."""
 	config_source = os.path.join(root, "mkdocs.yml")
-	_reject_tree_symlinks(docs_source)
+	# ASVS 5.3.2: source names are fixed publisher-owned paths, never input data.
+	for source_name in PRESENTATION_SOURCE_DIRECTORIES:
+		source = os.path.join(root, source_name)
+		if not os.path.isdir(source):
+			raise RuntimeError(f"MkDocs source directory is missing: {source_name}")
+		_reject_tree_symlinks(source)
+		shutil.copytree(source, os.path.join(stage_root, source_name))
 	if os.path.islink(config_source) or not os.path.isfile(config_source):
 		raise RuntimeError("mkdocs.yml must be one physical file.")
-	shutil.copytree(docs_source, os.path.join(stage_root, "docs"))
 	shutil.copy2(config_source, os.path.join(stage_root, "mkdocs.yml"))
 
 
 #============================================
 def source_identity(stage_root: str) -> str:
-	"""Hash the staged MkDocs configuration, paths, and file bytes."""
+	"""Hash the staged MkDocs configuration and presentation-source bytes."""
 	paths = ["mkdocs.yml"]
-	for directory, names, files in os.walk(os.path.join(stage_root, "docs")):
-		names.sort()
-		for name in sorted(files):
-			path = os.path.join(directory, name)
-			relative = os.path.relpath(path, stage_root).replace(os.sep, "/")
-			paths.append(relative)
+	for source_name in PRESENTATION_SOURCE_DIRECTORIES:
+		for directory, names, files in os.walk(os.path.join(stage_root, source_name)):
+			names.sort()
+			for name in sorted(files):
+				path = os.path.join(directory, name)
+				relative = os.path.relpath(path, stage_root).replace(os.sep, "/")
+				paths.append(relative)
 	hasher = hashlib.sha256()
 	for relative in sorted(paths):
 		path = os.path.join(stage_root, *relative.split("/"))
