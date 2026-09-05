@@ -22,10 +22,11 @@ vosslab-daily-blog
 transient handoff. It reads only the routing fields needed to choose the report-date post path and
 confined asset names. It writes the producer's Markdown bytes without interpreting them.
 
-[scripts/publication_staging.py](../scripts/publication_staging.py) creates a disposable source
-snapshot. The post is placed at `docs/blog/posts/YYYY-MM-DD.md`. Assets are limited to those sent
-for that post and are placed beside it under `docs/blog/posts/YYYY-MM-DD/`. Replacing a report date
-replaces that whole date-owned asset directory, so unused images do not accumulate.
+[scripts/publication_staging.py](../scripts/publication_staging.py) creates a source snapshot with
+the same fixed MkDocs inputs as presentation deployment: `docs/`, `overrides/`, and `mkdocs.yml`.
+The post is placed at `docs/blog/posts/YYYY-MM-DD.md`. Assets are limited to those sent for that
+post and are placed beside it under `docs/blog/posts/YYYY-MM-DD/`. Replacing a report date replaces
+that whole date-owned asset directory, so unused images do not accumulate.
 
 [scripts/publication_transaction.py](../scripts/publication_transaction.py) owns the import lock,
 atomic source/release exchange, site-pointer switch, and rollback. Its JSON marker exists only in

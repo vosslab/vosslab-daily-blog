@@ -9,6 +9,7 @@ import uuid
 
 # local repo modules
 import scripts.publication_transaction
+import scripts.site_deployment
 
 
 #============================================
@@ -34,15 +35,6 @@ def _atomic_write_bytes(path: str, contents: bytes) -> None:
 
 
 #============================================
-def _reject_tree_symlinks(root: str) -> None:
-	"""Reject symlinks before staging a complete source tree."""
-	for current_root, directories, files in os.walk(root):
-		for name in directories + files:
-			if os.path.islink(os.path.join(current_root, name)):
-				raise RuntimeError(f"MkDocs source tree contains a symlink: {name}")
-
-
-#============================================
 def prepare_stage(
 	root: str,
 	stage_root: str,
@@ -57,9 +49,7 @@ def prepare_stage(
 ) -> tuple[str, dict]:
 	"""Stage producer bytes and a strict MkDocs build without durable bundle metadata."""
 	proposed_docs = os.path.join(stage_root, "docs")
-	_reject_tree_symlinks(os.path.join(root, "docs"))
-	shutil.copytree(os.path.join(root, "docs"), proposed_docs)
-	shutil.copy2(os.path.join(root, "mkdocs.yml"), os.path.join(stage_root, "mkdocs.yml"))
+	scripts.site_deployment.snapshot_source(root, stage_root)
 	post_path = os.path.join(proposed_docs, "blog", "posts", f"{bundle['report_date']}.md")
 	os.makedirs(os.path.dirname(post_path), exist_ok=True)
 	_atomic_write_bytes(post_path, post)

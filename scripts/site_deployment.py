@@ -61,10 +61,10 @@ def _reject_tree_symlinks(root: str) -> None:
 
 
 #============================================
-def _snapshot_source(root: str, stage_root: str) -> None:
+def snapshot_source(root: str, stage_root: str) -> None:
 	"""Copy the complete physical MkDocs presentation source into staging."""
 	config_source = os.path.join(root, "mkdocs.yml")
-	# ASVS 5.3.2: source names are fixed publisher-owned paths, never input data.
+	# ASVS 5.3.2: fixed publisher-owned paths, never bundle data, select every source.
 	for source_name in PRESENTATION_SOURCE_DIRECTORIES:
 		source = os.path.join(root, source_name)
 		if not os.path.isdir(source):
@@ -287,7 +287,7 @@ def publish_site(root: str, build_function: object) -> dict:
 		stage_root = os.path.join(stage_parent, f"publish-{uuid.uuid4().hex}")
 		os.makedirs(stage_root)
 		try:
-			_snapshot_source(root, stage_root)
+			snapshot_source(root, stage_root)
 			source_identity_value = source_identity(stage_root)
 			stage_site = os.path.join(stage_root, "site")
 			build_function(stage_root, stage_site, root)

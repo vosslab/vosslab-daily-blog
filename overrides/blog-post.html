@@ -4,6 +4,29 @@
 -#}
 {% extends "main.html" %}
 {% import "partials/nav-item.html" as item with context %}
+{% macro day_navigation(position) %}
+  <nav class="worklog-day-navigation worklog-day-navigation--{{ position }}" aria-label="Day navigation">
+    {% if page.previous_page %}
+      <a class="worklog-day-navigation__previous" href="{{ page.previous_page.url | url }}" rel="prev">
+        <span aria-hidden="true">&lt;</span> Previous day
+      </a>
+    {% else %}
+      <span class="worklog-day-navigation__unavailable" aria-disabled="true">
+        <span aria-hidden="true">&lt;</span> Previous day
+      </span>
+    {% endif %}
+    <a class="worklog-day-navigation__home" href="{{ page.parent.url | url }}">Home</a>
+    {% if page.next_page %}
+      <a class="worklog-day-navigation__next" href="{{ page.next_page.url | url }}" rel="next">
+        Next day <span aria-hidden="true">&gt;</span>
+      </a>
+    {% else %}
+      <span class="worklog-day-navigation__unavailable worklog-day-navigation__next" aria-disabled="true">
+        Next day <span aria-hidden="true">&gt;</span>
+      </span>
+    {% endif %}
+  </nav>
+{% endmacro %}
 {% block container %}
   <div class="md-content md-content--post" data-md-component="content">
     <div class="md-sidebar md-sidebar--post" data-md-component="sidebar" data-md-type="navigation">
@@ -131,30 +154,11 @@
       </div>
     </div>
     <article class="md-content__inner md-typeset">
+      {{ day_navigation("top") }}
       {% block content %}
         {% include "partials/content.html" %}
       {% endblock %}
-      <nav class="worklog-day-navigation" aria-label="Day navigation">
-        {% if page.previous_page %}
-          <a class="worklog-day-navigation__previous" href="{{ page.previous_page.url | url }}" rel="prev">
-            <span aria-hidden="true">&lt;</span> Previous day
-          </a>
-        {% else %}
-          <span class="worklog-day-navigation__unavailable" aria-disabled="true">
-            <span aria-hidden="true">&lt;</span> Previous day
-          </span>
-        {% endif %}
-        <a class="worklog-day-navigation__home" href="{{ page.parent.url | url }}">Home</a>
-        {% if page.next_page %}
-          <a class="worklog-day-navigation__next" href="{{ page.next_page.url | url }}" rel="next">
-            Next day <span aria-hidden="true">&gt;</span>
-          </a>
-        {% else %}
-          <span class="worklog-day-navigation__unavailable worklog-day-navigation__next" aria-disabled="true">
-            Next day <span aria-hidden="true">&gt;</span>
-          </span>
-        {% endif %}
-      </nav>
+      {{ day_navigation("bottom") }}
     </article>
   </div>
 {% endblock %}

@@ -50,8 +50,8 @@ mirror synchronization, evidence interpretation, or LLM execution.
    selected post. Bundle v9 requires the exact `publication_source_safety.v1` identity: policy-vector digest
    `d50166736d79be7f7715cc0f7585fac71dfb2aecc1c631b10e01aeca2fb63c6b` for its 35-case
    executable corpus.
-3. It copies the complete current `docs/` tree into a unique staging directory and installs the
-   proposed post and assets there.
+3. It snapshots the complete current MkDocs source -- `docs/`, `overrides/`, and `mkdocs.yml` --
+   into a unique staging directory, then installs the proposed post and assets there.
 4. It renders the proposed status page from current publication records plus the proposed record.
 5. Before staging, article validation applies the source-safety policy to the sealed selected post:
    it permits ordinary Markdown, declared evidence-asset paths, canonical HTTPS GitHub URLs, exact
