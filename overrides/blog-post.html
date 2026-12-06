@@ -5,7 +5,7 @@
 {% extends "main.html" %}
 {% import "partials/nav-item.html" as item with context %}
 {% macro day_navigation(position) %}
-  <nav class="worklog-day-navigation worklog-day-navigation--{{ position }}" aria-label="Day navigation">
+  <nav class="worklog-day-navigation worklog-day-navigation--{{ position }}" aria-label="Day links ({{ position }})">
     {% if page.previous_page %}
       <a class="worklog-day-navigation__previous" href="{{ page.previous_page.url | url }}" rel="prev">
         <span aria-hidden="true">&lt;</span> Previous day
@@ -32,7 +32,7 @@
     <div class="md-sidebar md-sidebar--post" data-md-component="sidebar" data-md-type="navigation">
       <div class="md-sidebar__scrollwrap">
         <div class="md-sidebar__inner md-post">
-          <nav class="md-nav md-nav--primary">
+          <nav class="md-nav md-nav--primary" aria-label="Article context">
             <div class="md-post__back">
               <div class="md-nav__title md-nav__container">
                 <a href="{{ page.parent.url | url }}" class="md-nav__link">
@@ -72,7 +72,7 @@
                     {{ lang.t("blog.meta") }}
                   </span>
                 </div>
-                <nav class="md-nav">
+                <div class="md-nav">
                   <ul class="md-nav__list">
                     <li class="md-nav__item">
                       <div class="md-nav__link">
@@ -124,7 +124,7 @@
                       </li>
                     {% endif %}
                   </ul>
-                </nav>
+                </div>
               </li>
             </ul>
             {% if page.config.links %}
@@ -135,7 +135,7 @@
                       {{ lang.t("blog.references") }}
                     </span>
                   </div>
-                  <nav class="md-nav">
+                  <nav class="md-nav" aria-label="Article references">
                     <ul class="md-nav__list">
                       {% for nav_item in page.config.links %}
                         {% set path = "__ref_" ~ loop.index %}

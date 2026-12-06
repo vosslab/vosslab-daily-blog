@@ -1,0 +1,39 @@
+{# Search rendering retains Material's worker hooks; the browser owns modality. #}
+<dialog class="worklog-search" id="worklog-search" aria-labelledby="worklog-search-title" closedby="any">
+  <div class="worklog-search__heading">
+    <h1 id="worklog-search-title">Search the work log</h1>
+    <form method="dialog">
+      <button class="md-icon worklog-search__close" type="submit" aria-label="Close search">
+        {% include ".icons/material/close.svg" %}
+      </button>
+    </form>
+  </div>
+  <div class="md-search" data-md-component="search">
+    <search class="md-search__inner" aria-label="Work log">
+      <form class="md-search__form" name="search">
+        <input type="text" class="md-search__input" name="query" aria-label="{{ lang.t('search.placeholder') }}" placeholder="{{ lang.t('search.placeholder') }}" autocapitalize="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required autofocus>
+        <span class="worklog-search__query-icon md-icon" aria-hidden="true">
+          {% include ".icons/material/magnify.svg" %}
+        </span>
+        <div class="md-search__options">
+          <button type="reset" class="md-search__icon md-icon" aria-label="{{ lang.t('search.reset') }}">
+            {% include ".icons/material/close.svg" %}
+          </button>
+        </div>
+        {% if "search.suggest" in features %}
+          <div class="md-search__suggest" data-md-component="search-suggest"></div>
+        {% endif %}
+      </form>
+      <div class="md-search__output">
+        <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+          <div class="md-search-result" data-md-component="search-result">
+            <div class="md-search-result__meta" role="status">
+              {{ lang.t("search.result.initializer") }}
+            </div>
+            <ol class="md-search-result__list" role="presentation"></ol>
+          </div>
+        </div>
+      </div>
+    </search>
+  </div>
+</dialog>

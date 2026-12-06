@@ -1,5 +1,27 @@
 # Changelog
 
+## 2026-11-26
+
+### Behavior or Interface Changes
+
+- Moved Work Log search into a native dialog with browser-owned modality, keyboard dismissal,
+  and focus behavior while retaining Material's indexed search and instant navigation.
+- Exposed Material's navigation estimate through native progress semantics and gave post excerpts
+  article landmarks and distinct continuation-link names.
+
+### Fixes and Maintenance
+
+- Improved keyboard focus, contrast, forced-colors fallbacks, and narrow-screen reflow without
+  changing publisher ownership or post content.
+- Documented the shared presentation adapter and partials in [FILE_STRUCTURE.md](FILE_STRUCTURE.md).
+
+## 2026-10-15
+
+### Fixes and Maintenance
+
+- Replaced the roadmap's deleted post-validator link with the current bundle receiver and marked
+  the producer-owned admission-policy separation resolved, matching the implemented boundary.
+
 ## 2026-09-04
 
 ### Behavior or Interface Changes

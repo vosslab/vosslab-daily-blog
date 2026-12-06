@@ -17,21 +17,12 @@ the importer and presentation publisher still launch strict MkDocs builds throug
 
 **Owner.** Publisher runtime and documentation maintainers.
 
-## Priority 2: Separate publication-admission policy from presentation work
+## Resolved: Separate publication-admission policy from presentation work
 
-The current working tree changes [scripts/validate_daily_post.py](../scripts/validate_daily_post.py)
-to allow up to three uncited narrative blocks. That admission-policy change is independent of the
-presentation deployment and must receive its own contract decision.
-
-- Decide whether the allowance belongs in the producer-to-publisher publication contract.
-- If adopted, coordinate an explicit contract version and producer implementation with
-  `vosslab-podcast`, then preserve the rule in architecture and validation documentation.
-- If it is not adopted, remove it from the presentation/deployment change before integration.
-- Verify accepted and rejected post shapes with focused deterministic tests, without making live
-  publication depend on a cosmetic deployment change.
-
-**Owner.** The cross-repository publication contract, with `vosslab-podcast` as producer owner and
-this repository as independent validator.
+Publication admission now belongs to `vosslab-podcast`; the publisher-local post validator was
+removed. [scripts/import_publication_bundle.py](../scripts/import_publication_bundle.py) receives
+producer-owned bytes, checks placement mechanics, and delegates rendering to a strict MkDocs build.
+Citation-policy decisions remain producer-owned, not pending publisher presentation work.
 
 ## Priority 3: Remove the deployment/recovery import cycle
 
